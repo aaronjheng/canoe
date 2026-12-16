@@ -7,7 +7,7 @@
       "location" : "https://github.com/aaronjheng/plume.git",
       "state" : {
         "branch" : "master",
-        "revision" : "1e162e631dbae5035334ef37a848b5d65e7e4ea3"
+        "revision" : "5937391e4325143764db01eabaa693844efe8cae"
       }
     },
     {
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-log.git",
       "state" : {
-        "revision" : "c7413d967b97aae67c46452bf7645bdb7b200e8e",
-        "version" : "1.17.2"
+        "revision" : "a8e21d20ba39cdcbd148faf0ea78c7c28206449c",
+        "version" : "1.18.0"
       }
     },
     {
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-log-oslog.git",
       "state" : {
-        "revision" : "7fc713d7cdc6987cfe78945f8fd1f1f0c44c3889",
-        "version" : "0.1.0"
+        "revision" : "1d41099152b6bd6f64228951168362c58f9dda30",
+        "version" : "0.1.2"
       }
     },
     {

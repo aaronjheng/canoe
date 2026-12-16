@@ -17,10 +17,10 @@ crate-type = ["staticlib"]
 # Bumping every entry to the same tag is mandatory: two tags mean two
 # workspace commits, i.e. duplicate `oxc_span`/`oxc_allocator` crates from
 # different sources that do not typecheck against each other.
-oxc_allocator = { git = "https://github.com/oxc-project/oxc", tag = "oxfmt_v0.80.0" }
-oxc_diagnostics = { git = "https://github.com/oxc-project/oxc", tag = "oxfmt_v0.80.0" }
-oxc_formatter = { git = "https://github.com/oxc-project/oxc", tag = "oxfmt_v0.80.0" }
-oxc_span = { git = "https://github.com/oxc-project/oxc", tag = "oxfmt_v0.80.0" }
+oxc_allocator = { git = "https://github.com/oxc-project/oxc", tag = "oxfmt_v0.83.0" }
+oxc_diagnostics = { git = "https://github.com/oxc-project/oxc", tag = "oxfmt_v0.83.0" }
+oxc_formatter = { git = "https://github.com/oxc-project/oxc", tag = "oxfmt_v0.83.0" }
+oxc_span = { git = "https://github.com/oxc-project/oxc", tag = "oxfmt_v0.83.0" }
 
 # Mirrors the oxc workspace's own release profile (the spike built inside
 # it and inherited these); without it the archive ships fat with debug

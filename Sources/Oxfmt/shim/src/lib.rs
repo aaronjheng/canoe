@@ -6,7 +6,7 @@ use std::slice;
 
 use oxc_allocator::Allocator;
 use oxc_diagnostics::OxcDiagnostic;
-use oxc_formatter::{JsFormatOptions, Semicolons, format};
+use oxc_formatter::{JsFormatOptions, Semicolons, Source, format};
 use oxc_span::SourceType;
 
 /// Formats JavaScript source text. Returns:
@@ -23,8 +23,12 @@ pub fn format_text(source: &str) -> Result<String, String> {
     // Canoe pins `semi: false` (ASI style, matching how Postman scripts
     // are usually authored); everything else stays at the oxfmt defaults.
     let options = JsFormatOptions { semicolons: Semicolons::AsNeeded, ..JsFormatOptions::default() };
-    let result = format(&allocator, source, SourceType::cjs(), options);
-    match result {
+    // Since oxfmt_v0.82 the entry point takes a `Source` (text copied into
+    // the arena) and hands back a `FormatReturn` wrapping the parse/print
+    // outcome, instead of the old bare `Result`.
+    let source = Source::from_str(source, SourceType::cjs(), &allocator);
+    let result = format(source, options);
+    match result.result {
         Ok(formatted) => formatted
             .print()
             .map(|printed| printed.into_code())

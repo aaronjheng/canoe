@@ -27,11 +27,14 @@ JavaScript; the formatter is native Rust.
 ## Pinned upstream
 
 - Repository: https://github.com/oxc-project/oxc
-- Release: `oxfmt_v0.80.0` (commit `846e62ab`; bump = point all four `tag`
+- Release: `oxfmt_v0.83.0` (commit `0c45df6e`; bump = point all four `tag`
   entries in `shim/Cargo.toml` at one newer `oxfmt_v*` tag, relock,
   re-verify formatting)
-- Formatter: `oxc_formatter` v0.80.0 (the `oxfmt` Tier-1 backend); the
-  workspace crates it pulls in are v0.160.0
+- Formatter: `oxc_formatter` v0.83.0 (the `oxfmt` Tier-1 backend); the
+  workspace crates it pulls in are v0.163.0
+- API note: since `oxfmt_v0.82`, `format()` takes a `Source` (built via
+  `Source::from_str` into the arena) and returns a `FormatReturn` whose
+  `.result` is the old `Result<Formatted, OxcDiagnostic>`
 - Options: oxfmt defaults (2-space indent, double quotes, width 100)
   with `Semicolons::AsNeeded` - Canoe pins `semi: false` (ASI style)
 - Toolchain: `shim/rust-toolchain.toml` pins `stable` (Canoe's choice - the
