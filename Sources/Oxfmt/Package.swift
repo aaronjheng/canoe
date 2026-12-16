@@ -10,9 +10,9 @@ let package = Package(
     name: "Oxfmt",
     platforms: [.macOS(.v15)],
     products: [
-        .library(name: "Oxfmt", targets: ["OxfmtBin"]),
+        .library(name: "Oxfmt", targets: ["OxfmtBin"])
     ],
     targets: [
-        .binaryTarget(name: "OxfmtBin", path: "lib/liboxfmt_shim.xcframework"),
+        .binaryTarget(name: "OxfmtBin", path: "lib/liboxfmt_shim.xcframework")
     ]
 )

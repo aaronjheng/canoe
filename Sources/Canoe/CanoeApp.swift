@@ -1,4 +1,5 @@
 import AppKit
+import Logging
 
 @main
 struct CanoeApp {

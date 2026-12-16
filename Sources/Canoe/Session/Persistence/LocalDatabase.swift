@@ -1,4 +1,5 @@
 import Foundation
+import Logging
 import SQLite3
 
 /// The machine-local SQLite store for per-device runtime data that is not
@@ -742,7 +743,7 @@ actor LocalDatabase {
     /// deletion when the tombstone is newer than the dormant copy, and
     /// treated as a restore (then dropped) otherwise.
     func recordVaultDeletion(_ path: String) throws {
-        guard let handle else { return }
+        guard handle != nil else { return }
         try run("INSERT OR REPLACE INTO vault_deletions (path, deleted_at) VALUES (?, ?)") { statement in
             bindText(statement, 1, path)
             sqlite3_bind_double(statement, 2, Date().timeIntervalSince1970)
@@ -769,7 +770,7 @@ actor LocalDatabase {
     /// Drops tombstones the merge consumed (deletion propagated, or the
     /// file turned out to be a restore).
     func removeVaultDeletions(_ paths: Set<String>) throws {
-        guard let handle, !paths.isEmpty else { return }
+        guard handle != nil, !paths.isEmpty else { return }
         try run(
             "DELETE FROM vault_deletions WHERE path IN (\(placeholders(paths.count)))"
         ) { statement in

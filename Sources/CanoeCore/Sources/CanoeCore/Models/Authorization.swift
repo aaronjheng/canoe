@@ -54,8 +54,8 @@ public struct Authorization: Decodable, Sendable {
     }
 }
 
-public extension Authorization {
-    init(type: String) {
+extension Authorization {
+    public init(type: String) {
         self.type = type
         username = ""
         password = ""

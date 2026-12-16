@@ -1,4 +1,5 @@
 import Foundation
+import Logging
 
 /// A cookie value persisted between launches. Machine-local only (never synced).
 struct StoredCookie: Codable, Hashable, Sendable {

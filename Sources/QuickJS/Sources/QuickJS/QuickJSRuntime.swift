@@ -1,6 +1,6 @@
 import Foundation
-import Synchronization
 import QuickJSEngine
+import Synchronization
 
 /// One QuickJS virtual machine (runtime + single context): evaluates
 /// Classic/Module scripts, registers host functions, drains promise jobs,
@@ -50,7 +50,8 @@ public final class QJSRuntime {
                 if state.cancelled.load(ordering: .relaxed) { return 1 }
                 let deadline = state.deadline.load(ordering: .relaxed)
                 if deadline != 0
-                    && DispatchTime.now().uptimeNanoseconds >= deadline {
+                    && DispatchTime.now().uptimeNanoseconds >= deadline
+                {
                     return 1
                 }
                 return 0
@@ -112,7 +113,7 @@ public final class QJSRuntime {
             // macros are not importable from Swift, these constants mirror
             // quickjs.h.
             let flags: Int32 = isModule ? 1 : 0
-            var filename = "<canoe>"
+            let filename = "<canoe>"
             return try filename.withCString { name in
                 let value = JS_Eval(context, buffer.baseAddress, length, name, flags)
                 if JS_HasException(context) {
@@ -182,7 +183,7 @@ public final class QJSRuntime {
                         ctx: ctx, argc: argc, argv: argv, funcData: funcData)
                 },
                 nameBuffer, argumentCount, key)
-            var global = JS_GetGlobalObject(context)
+            let global = JS_GetGlobalObject(context)
             defer { qjs_free_value(context, global) }
             // JS_SetPropertyStr takes ownership of the function value on
             // success; free it here on failure.
@@ -207,7 +208,7 @@ public final class QJSRuntime {
         _ name: String,
         arguments: [QJSValueKind] = []
     ) throws -> QJSValueKind {
-        var global = JS_GetGlobalObject(context)
+        let global = JS_GetGlobalObject(context)
         defer { qjs_free_value(context, global) }
         let function = name.withCString {
             JS_GetPropertyStr(context, global, $0)

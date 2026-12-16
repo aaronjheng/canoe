@@ -27,13 +27,15 @@ public final class Sender: Sendable {
         for folder in collection.folderChain(forRequest: request.id) {
             let a = folder.authorization
             if a.type.lowercased() != "inherit" {
-                return ResolvedAuth(type: a.type, username: r(a.username), password: r(a.password), token: r(a.token),
+                return ResolvedAuth(
+                    type: a.type, username: r(a.username), password: r(a.password), token: r(a.token),
                     apiKey: r(a.apiKey), apiKeyValue: r(a.apiKeyValue), apiKeyIn: a.apiKeyIn)
             }
         }
         let ca = collection.authorization
         if ca.type.lowercased() != "inherit" {
-            return ResolvedAuth(type: ca.type, username: r(ca.username), password: r(ca.password), token: r(ca.token),
+            return ResolvedAuth(
+                type: ca.type, username: r(ca.username), password: r(ca.password), token: r(ca.token),
                 apiKey: r(ca.apiKey), apiKeyValue: r(ca.apiKeyValue), apiKeyIn: ca.apiKeyIn)
         }
         return ResolvedAuth(type: "none")
@@ -161,7 +163,9 @@ public final class Sender: Sendable {
                     let path = f.value
                     guard FileManager.default.fileExists(atPath: path) else { throw SendError.fileNotFound(path) }
                     let filename = (path as NSString).lastPathComponent
-                    body.append("Content-Disposition: form-data; name=\"\(f.key)\"; filename=\"\(filename)\"\r\nContent-Type: application/octet-stream\r\n\r\n".data(using: .utf8)!)
+                    body.append(
+                        "Content-Disposition: form-data; name=\"\(f.key)\"; filename=\"\(filename)\"\r\nContent-Type: application/octet-stream\r\n\r\n"
+                            .data(using: .utf8)!)
                     body.append(try Data(contentsOf: URL(fileURLWithPath: path)))
                     body.append("\r\n".data(using: .utf8)!)
                 } else {
@@ -179,7 +183,7 @@ public final class Sender: Sendable {
             }
         }
 
-        _ = useCookies // session config handles cookies
+        _ = useCookies  // session config handles cookies
         return urlRequest
     }
 
@@ -192,7 +196,8 @@ public final class Sender: Sendable {
         useCookies: Bool = true
     ) -> [String: Any] {
         do {
-            let req = try build(request: request, collection: collection, vars: vars, timeoutSeconds: timeoutSeconds, useCookies: useCookies)
+            let req = try build(
+                request: request, collection: collection, vars: vars, timeoutSeconds: timeoutSeconds, useCookies: useCookies)
             var headers: [String: String] = [:]
             for (k, v) in req.allHTTPHeaderFields ?? [:] { headers[k] = v }
             let bodyStr = req.httpBody.map { String(decoding: $0, as: UTF8.self) } ?? ""
@@ -226,7 +231,8 @@ public final class Sender: Sendable {
     ) async -> SendResult {
         let start = Date()
         do {
-            let urlRequest = try build(request: request, collection: collection, vars: vars, timeoutSeconds: timeoutSeconds, useCookies: useCookies)
+            let urlRequest = try build(
+                request: request, collection: collection, vars: vars, timeoutSeconds: timeoutSeconds, useCookies: useCookies)
             let config = URLSessionConfiguration.default
             config.requestCachePolicy = .reloadIgnoringLocalAndRemoteCacheData
             config.timeoutIntervalForRequest = timeoutSeconds
@@ -250,11 +256,11 @@ public final class Sender: Sendable {
         } catch {
             let elapsed = Date().timeIntervalSince(start) * 1000
             let err: String
-            if let e = error as? SendError { err = e.errorDescription ?? "\(e)" }
-            else { err = error.localizedDescription }
+            if let e = error as? SendError { err = e.errorDescription ?? "\(e)" } else { err = error.localizedDescription }
             let fallbackURL: String
             do {
-                let u = try build(request: request, collection: collection, vars: vars, timeoutSeconds: timeoutSeconds, useCookies: useCookies)
+                let u = try build(
+                    request: request, collection: collection, vars: vars, timeoutSeconds: timeoutSeconds, useCookies: useCookies)
                 fallbackURL = u.url?.absoluteString ?? request.urlString
             } catch {
                 fallbackURL = request.urlString

@@ -1,5 +1,7 @@
 import AppKit
+import Logging
 import Plume
+import SwiftUI
 
 // NOTE: Canoe-side feature code, NOT part of Plume (the editor base library).
 // When the editor extracts into a shared package, this file stays here.

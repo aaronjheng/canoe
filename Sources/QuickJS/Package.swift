@@ -16,7 +16,7 @@ let package = Package(
     name: "QuickJS",
     platforms: [.macOS(.v15)],
     products: [
-        .library(name: "QuickJS", targets: ["QuickJS"]),
+        .library(name: "QuickJS", targets: ["QuickJS"])
     ],
     targets: [
         .target(

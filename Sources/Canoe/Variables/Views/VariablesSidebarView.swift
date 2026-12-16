@@ -1,4 +1,6 @@
 import AppKit
+import Logging
+import Plume
 import SwiftUI
 
 /// The "Variables in Request" inspector on the right edge of the detail area.

@@ -1,5 +1,6 @@
 import AppKit
 import Foundation
+import Logging
 import Synchronization
 
 /// AppStore request sending: per-request responses and history (persisted),
@@ -625,7 +626,7 @@ extension AppStore {
     /// a DNS failure are not both "0 ms") and a machine-stable error kind
     /// (`timedOut`, `cannotConnectToHost`, …) so failures are distinguishable
     /// instead of collapsing into statusCode 0 / 0 ms.
-    func recordHistory(request: Request, error: Error, duration: TimeInterval) {
+    func recordHistory(request: Request, error: any Error, duration: TimeInterval) {
         let entry = HistoryEntry(
             requestID: request.id,
             name: request.name,
@@ -683,7 +684,7 @@ extension AppStore {
         }
     }
 
-    private static func errorKind(of error: Error) -> String? {
+    private static func errorKind(of error: any Error) -> String? {
         (error as? URLError).map { String(describing: $0.code) } ?? "error"
     }
 

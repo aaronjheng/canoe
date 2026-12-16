@@ -1,4 +1,5 @@
 import Foundation
+import Logging
 import Synchronization
 
 /// Errors surfaced by the WebSocket transport. `LocalizedError` so the
@@ -62,7 +63,7 @@ final class WebSocketConnection: NSObject, @unchecked Sendable {
         var eventHandler: (@Sendable (Event) -> Void)?
         var session: URLSession?
         var task: URLSessionWebSocketTask?
-        var openContinuation: CheckedContinuation<HandshakeResponse?, Error>?
+        var openContinuation: CheckedContinuation<HandshakeResponse?, any Error>?
         /// Whether the open path settled (succeeded or failed): guards the
         /// continuation's single resume and keeps `open` a one-time event.
         var opened = false
@@ -204,8 +205,8 @@ final class WebSocketConnection: NSObject, @unchecked Sendable {
     /// session down. Used by the watchdog and by any failure before `open`.
     /// A stale firing after the open path settled (the watchdog waking from
     /// its own cancellation) does nothing: the connection stays up.
-    private func failOpen(_ error: Error) {
-        let resumed: CheckedContinuation<HandshakeResponse?, Error>? = state.withLock { state in
+    private func failOpen(_ error: any Error) {
+        let resumed: CheckedContinuation<HandshakeResponse?, any Error>? = state.withLock { state in
             guard !state.opened else { return nil }
             state.opened = true
             let continuation = state.openContinuation
@@ -336,7 +337,7 @@ extension WebSocketConnection: URLSessionWebSocketDelegate, URLSessionTaskDelega
             errorText: nil)
     }
 
-    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: any Error?) {
         AppLogger.webSocket.info("WS transport didComplete", metadata: ["error": "\(error.map(String.init(describing:)) ?? "nil")"])
         let wasOpen = state.withLock { $0.opened }
         if !wasOpen {
@@ -344,7 +345,7 @@ extension WebSocketConnection: URLSessionWebSocketDelegate, URLSessionTaskDelega
             // failure (enriched with the rejection status when the server
             // answered with a regular response).
             let status = (task.response as? HTTPURLResponse)?.statusCode
-            let clientError: Error =
+            let clientError: any Error =
                 (status != nil && status != 101)
                 ? WebSocketClientError.handshakeRejected(status: status)
                 : (error ?? WebSocketClientError.openTimedOut)

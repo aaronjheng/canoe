@@ -18,8 +18,8 @@ public struct Variable: Decodable, Sendable {
     enum CodingKeys: String, CodingKey { case id, key, value, isSecret, isEnabled }
 }
 
-public extension Array where Element == Variable {
-    func resolvingDictionary(into base: [String: String] = [:]) -> [String: String] {
+extension Array where Element == Variable {
+    public func resolvingDictionary(into base: [String: String] = [:]) -> [String: String] {
         var result = base
         for v in self where v.isEnabled {
             let k = v.key.trimmingCharacters(in: .whitespacesAndNewlines)

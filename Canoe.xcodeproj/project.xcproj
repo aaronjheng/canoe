@@ -431,6 +431,8 @@
         },
       ],
       "build-settings": {
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
+        "SWIFT_UPCOMING_FEATURE_EXISTENTIAL_ANY": "YES",
         "ARCHS[config=Release]": "arm64",
         "ASSETCATALOG_COMPILER_APPICON_NAME": "Canoe",
         "ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS": "YES",

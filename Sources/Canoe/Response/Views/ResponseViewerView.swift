@@ -1,4 +1,5 @@
 import AppKit
+import Logging
 import Plume
 import SwiftUI
 

@@ -1,4 +1,5 @@
 import Foundation
+import Logging
 import Observation
 
 /// File-backed gateway for app-level configuration.

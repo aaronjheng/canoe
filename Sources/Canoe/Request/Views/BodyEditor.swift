@@ -1,4 +1,5 @@
 import AppKit
+import Plume
 import SwiftUI
 
 /// Postman-style body editor: a type selector (none / form-data /

@@ -1,5 +1,6 @@
 import AppKit
 import Foundation
+import Logging
 import Observation
 
 /// Where the synced vault unit lives. The machine-local SQLite store
@@ -70,7 +71,7 @@ final class VaultStore {
     /// Fired (debounced) when the watcher sees the vault change on disk -
     /// wired by `AppStore` to reload while preserving unsaved drafts.
     var onExternalChange: (() -> Void)?
-    @ObservationIgnored private var watchSources: [DispatchSourceFileSystemObject] = []
+    @ObservationIgnored private var watchSources: [any DispatchSourceFileSystemObject] = []
     @ObservationIgnored private var watchDebounceTask: Task<Void, Never>?
     /// Monotonic load id, so a slow load cannot publish counts belonging to a
     /// newer one (see `DroppedElementCounter`).

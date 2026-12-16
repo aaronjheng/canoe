@@ -102,7 +102,7 @@ enum HTTPClient {
     /// immediately so a failed send never hangs on telemetry.
     private final class RequestTelemetry: @unchecked Sendable {
         private struct State {
-            var continuation: CheckedContinuation<Outcome, Error>?
+            var continuation: CheckedContinuation<Outcome, any Error>?
             var data = Data()
             /// Tail of a chunk that ended mid-UTF-8 character (URLSession
             /// splits wherever it likes), held back until the next chunk
@@ -110,7 +110,7 @@ enum HTTPClient {
             var pendingTail = Data()
             var truncated = false
             var response: HTTPURLResponse?
-            var error: Error?
+            var error: any Error?
             var metrics: URLSessionTaskMetrics?
             var certificate: CertificateSnapshot?
             var bodySettled = false
@@ -130,8 +130,8 @@ enum HTTPClient {
 
         private enum Completion {
             case none
-            case success(CheckedContinuation<Outcome, Error>, Outcome)
-            case failure(CheckedContinuation<Outcome, Error>, Error)
+            case success(CheckedContinuation<Outcome, any Error>, Outcome)
+            case failure(CheckedContinuation<Outcome, any Error>, any Error)
         }
 
         private let state = Mutex(State())
@@ -286,7 +286,7 @@ enum HTTPClient {
             return Data(chunk.prefix(end))
         }
 
-        func finishBody(response: URLResponse?, error: Error?) {
+        func finishBody(response: URLResponse?, error: any Error?) {
             state.withLock {
                 // Flush the held-back UTF-8 tail: it exists only when the
                 // stream ended between appends, and for non-UTF-8 (binary)
@@ -310,7 +310,7 @@ enum HTTPClient {
             pump()
         }
 
-        func attach(_ continuation: CheckedContinuation<Outcome, Error>) {
+        func attach(_ continuation: CheckedContinuation<Outcome, any Error>) {
             state.withLock { $0.continuation = continuation }
             pump()
         }
@@ -470,7 +470,7 @@ enum HTTPClient {
         func urlSession(
             _ session: URLSession,
             task: URLSessionTask,
-            didCompleteWithError error: Error?
+            didCompleteWithError error: any Error?
         ) {
             telemetry(for: task)?.finishBody(response: task.response, error: error)
         }

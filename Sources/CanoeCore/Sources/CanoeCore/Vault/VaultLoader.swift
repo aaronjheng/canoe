@@ -20,10 +20,12 @@ public final class VaultLoader: Sendable {
         // Legacy vaults were flat: root/{workspaces,collections,environments,vault.json}
         // Current vaults nest under root/vault/. Accept both.
         if fm.fileExists(atPath: candidateVault.appendingPathComponent("workspaces", isDirectory: true).path)
-            || fm.fileExists(atPath: candidateVault.appendingPathComponent("collections", isDirectory: true).path) {
+            || fm.fileExists(atPath: candidateVault.appendingPathComponent("collections", isDirectory: true).path)
+        {
             self.vaultDir = candidateVault
         } else if fm.fileExists(atPath: root.appendingPathComponent("workspaces", isDirectory: true).path)
-            || fm.fileExists(atPath: root.appendingPathComponent("collections", isDirectory: true).path) {
+            || fm.fileExists(atPath: root.appendingPathComponent("collections", isDirectory: true).path)
+        {
             self.vaultDir = root
         } else {
             self.vaultDir = candidateVault
@@ -43,14 +45,17 @@ public final class VaultLoader: Sendable {
         }
 
         func load<T: Decodable>(_ type: T.Type, from dir: URL) -> [T] {
-            guard let urls = try? FileManager.default.contentsOfDirectory(
-                at: dir, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles]
-            ) else { return [] }
+            guard
+                let urls = try? FileManager.default.contentsOfDirectory(
+                    at: dir, includingPropertiesForKeys: nil, options: [.skipsHiddenFiles]
+                )
+            else { return [] }
             let files = urls.filter { $0.pathExtension == "json" }.sorted { $0.lastPathComponent < $1.lastPathComponent }
             var out: [T] = []
             for url in files {
                 guard let data = try? Data(contentsOf: url),
-                      let item = try? decoder.decode(type, from: data) else { continue }
+                    let item = try? decoder.decode(type, from: data)
+                else { continue }
                 out.append(item)
             }
             return out

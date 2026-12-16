@@ -33,8 +33,8 @@ struct BodyTextView: NSViewRepresentable {
     /// so the backstop unregister there can only touch Sendable state
     /// (dismantleNSView covers the normal removal path).
     fileprivate final class ObserverBox: @unchecked Sendable {
-        let token: NSObjectProtocol
-        init(_ token: NSObjectProtocol) {
+        let token: any NSObjectProtocol
+        init(_ token: any NSObjectProtocol) {
             self.token = token
         }
     }

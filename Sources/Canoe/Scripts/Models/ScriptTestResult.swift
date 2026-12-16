@@ -31,7 +31,7 @@ struct ScriptTestResult: Codable, Sendable, Hashable {
     /// History snapshots taken before the skip support carried a bare
     /// `passed` boolean: map it rather than dropping the row, and degrade
     /// anything unrecognized to a failed row.
-    init(from decoder: Decoder) throws {
+    init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decode(String.self, forKey: .name)
         if let status = try? container.decode(Status.self, forKey: .status) {
@@ -46,7 +46,7 @@ struct ScriptTestResult: Codable, Sendable, Hashable {
 
     /// Curated encoding: only what the current shape reads back (the legacy
     /// `passed` key is consumed on decode, never written).
-    func encode(to encoder: Encoder) throws {
+    func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(status, forKey: .status)

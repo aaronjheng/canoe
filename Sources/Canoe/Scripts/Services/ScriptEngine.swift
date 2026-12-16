@@ -1,4 +1,5 @@
 import Foundation
+import Logging
 import OSLog
 import QuickJS
 
@@ -284,7 +285,7 @@ actor ScriptEngine {
 /// carry the JS message and stack in dedicated fields, which
 /// `localizedDescription` flattens into a generic description (the send
 /// banner would show "QuickJS.QJSError error 1." with the real cause lost).
-func scriptFailureText(_ error: Error) -> String {
+func scriptFailureText(_ error: any Error) -> String {
     if let jsError = error as? QJSError {
         var text = jsError.message
         if let stack = jsError.stack, !stack.isEmpty {

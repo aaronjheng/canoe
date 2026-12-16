@@ -333,10 +333,10 @@ enum OAuth2Service {
 
     /// Thread-safe handoff between the listener queue and the awaiting task.
     private final class CallbackBox: @unchecked Sendable {
-        typealias Outcome = Result<[String: String], Error>
+        typealias Outcome = Result<[String: String], any Error>
 
         private struct Slot {
-            var continuation: CheckedContinuation<[String: String], Error>?
+            var continuation: CheckedContinuation<[String: String], any Error>?
             /// An outcome that arrived before `wait()` stored its
             /// continuation (the listener queue can fail fast — a refused
             /// connection, a cancellation). `wait()` consumes it first, so
@@ -361,7 +361,7 @@ enum OAuth2Service {
         /// (favicon & co) is answered and ignored.
         func handle(
             connection: NWConnection, expectedState: String, relay: Bool,
-            onResult: @escaping @Sendable (Result<[String: String], Error>) -> Void
+            onResult: @escaping @Sendable (Result<[String: String], any Error>) -> Void
         ) {
             connection.start(queue: .global())
             connection.receive(

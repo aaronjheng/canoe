@@ -7,9 +7,9 @@ struct Lossy<T: Decodable>: Decodable {
     }
 }
 
-public extension KeyedDecodingContainer {
+extension KeyedDecodingContainer {
     /// Per-element tolerant array: a single malformed row is dropped.
-    func decodeLenientArray<T: Decodable>(_ type: T.Type, forKey key: Key) throws -> [T] {
+    public func decodeLenientArray<T: Decodable>(_ type: T.Type, forKey key: Key) throws -> [T] {
         if let arr = try? decodeIfPresent([T].self, forKey: key) {
             return arr
         }
