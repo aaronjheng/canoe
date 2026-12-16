@@ -5,7 +5,7 @@ import Foundation
 ///
 /// Both the About panel (copyright line) and the License window read from
 /// here, so the file is located and decoded once per launch.
-enum AppLicense {
+nonisolated enum AppLicense {
     /// Name of the bundled resource, without extension.
     static let resourceName = "LICENSE"
 

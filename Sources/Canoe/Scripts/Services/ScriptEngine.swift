@@ -426,7 +426,7 @@ extension ScriptEngine {
 /// order, then the resolved base scopes. `pm.variables.unset` clears only
 /// the local entry (lower scopes still resolve, like Postman); a scope
 /// unset masks that scope's contribution.
-private final class ScriptHostState: @unchecked Sendable {
+nonisolated private final class ScriptHostState: @unchecked Sendable {
     private let lock = NSLock()
     private var baseVariables: [String: String] = [:]
     private var scopes: [String: [String: String]] = [:]

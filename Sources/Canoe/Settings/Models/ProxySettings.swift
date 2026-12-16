@@ -2,7 +2,7 @@ import Foundation
 
 /// HTTP/HTTPS proxy configuration applied to every outgoing request through
 /// URLSession's `connectionProxyDictionary`. Machine-local only (never synced).
-struct ProxySettings: Codable, Equatable, Sendable {
+nonisolated struct ProxySettings: Codable, Equatable, Sendable {
     /// Whether the proxy is enabled at all. Off means direct connections.
     var enabled: Bool = false
 

@@ -4,7 +4,7 @@ import Foundation
 /// breadcrumb (Postman-style). WebSocket requests share the Request shape
 /// (URL, params, headers, auth) but drive a connection instead of a
 /// one-shot send.
-enum RequestType: String, Codable, CaseIterable, Identifiable, Sendable {
+nonisolated enum RequestType: String, Codable, CaseIterable, Identifiable, Sendable {
     case http
     case websocket
 

@@ -1,7 +1,7 @@
 import Foundation
 
 /// The sidebar's top-level switcher: browse items or revisit history.
-enum SidebarTab: String, CaseIterable, Identifiable {
+nonisolated enum SidebarTab: String, CaseIterable, Identifiable {
     case items = "Items"
     case history = "History"
 
@@ -20,7 +20,7 @@ enum SidebarTab: String, CaseIterable, Identifiable {
 /// Where a sidebar drag hovers a row: the row's top/bottom edge places the
 /// dragged item before/after it (Postman-style insertion line), and a
 /// folder's middle takes the dragged item inside.
-enum SidebarDropPosition: Equatable, Sendable {
+nonisolated enum SidebarDropPosition: Equatable, Sendable {
     case above
     case below
     case into
@@ -28,7 +28,7 @@ enum SidebarDropPosition: Equatable, Sendable {
 
 /// The transient drag-hover state one sidebar row renders: a line above or
 /// below `targetID`, or the folder highlight for `targetID`. Never persisted.
-struct SidebarDropIndicator: Equatable, Sendable {
+nonisolated struct SidebarDropIndicator: Equatable, Sendable {
     let targetID: UUID
     let position: SidebarDropPosition
 }
@@ -39,7 +39,7 @@ struct SidebarDropIndicator: Equatable, Sendable {
 /// and ⇧-click). IDs are globally unique, but the kind is kept alongside so
 /// a batch action can dispatch without re-scanning the whole vault. Like
 /// drop hover state, this is machine-local UI state and is never persisted.
-enum SidebarSelection: Hashable, Sendable {
+nonisolated enum SidebarSelection: Hashable, Sendable {
     enum Kind: Hashable, Sendable {
         case collection, folder, request, environment
     }

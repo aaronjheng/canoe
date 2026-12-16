@@ -6,7 +6,7 @@ import Foundation
 /// as part of the owning request) and response/console headers (transient,
 /// display-only, never written to the vault). One type so headers can flow
 /// from the wire log into the UI without conversion.
-struct HTTPHeader: Identifiable, Codable, Hashable, Sendable {
+nonisolated struct HTTPHeader: Identifiable, Codable, Hashable, Sendable {
     var id: UUID = UUID()
     var key: String = ""
     var value: String = ""
@@ -22,7 +22,7 @@ struct HTTPHeader: Identifiable, Codable, Hashable, Sendable {
     }
 }
 
-extension HTTPHeader {
+nonisolated extension HTTPHeader {
     /// Tolerates files written before `isEnabled` existed so old vault files
     /// keep loading.
     init(from decoder: any Decoder) throws {

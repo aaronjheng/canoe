@@ -4,7 +4,7 @@ import Foundation
 /// how it concluded, and the assertion message when it failed. Attached to
 /// the response snapshot, so the Test Results tab survives history
 /// navigation; persisted only in the machine-local response-history mirror.
-struct ScriptTestResult: Codable, Sendable, Hashable {
+nonisolated struct ScriptTestResult: Codable, Sendable, Hashable {
     /// Postman's three result types (the "Result type" filter checkboxes):
     /// a skipped test registered with `pm.test.skip` concludes without
     /// running its assertions.
@@ -58,7 +58,7 @@ struct ScriptTestResult: Codable, Sendable, Hashable {
 /// formatted text. Attached to the response snapshot below the test
 /// results; console lines from both phases (pre-request + post-response)
 /// land here, merged in phase order.
-struct ScriptLog: Codable, Sendable, Hashable {
+nonisolated struct ScriptLog: Codable, Sendable, Hashable {
     enum Level: String, Codable, Sendable {
         case log
         case warn

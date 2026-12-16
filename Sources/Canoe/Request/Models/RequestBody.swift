@@ -2,7 +2,7 @@ import Foundation
 
 /// The request body type, mirroring Postman's body selector:
 /// none / form-data / x-www-form-urlencoded / raw / binary.
-enum RequestBodyType: String, Codable, CaseIterable, Identifiable, Sendable {
+nonisolated enum RequestBodyType: String, Codable, CaseIterable, Identifiable, Sendable {
     case none
     case formData
     case urlEncoded
@@ -24,7 +24,7 @@ enum RequestBodyType: String, Codable, CaseIterable, Identifiable, Sendable {
 
 /// The raw body format. Decides the default Content-Type and stays limited to
 /// the three formats Postman offers in its raw dropdown core set.
-enum RawBodyKind: String, Codable, CaseIterable, Identifiable, Sendable {
+nonisolated enum RawBodyKind: String, Codable, CaseIterable, Identifiable, Sendable {
     case text
     case json
     case xml
@@ -50,12 +50,12 @@ enum RawBodyKind: String, Codable, CaseIterable, Identifiable, Sendable {
 
 /// One form-data or url-encoded row. For `file` rows `value` holds the file
 /// path (the sandbox is disabled, so paths can be read directly on send).
-enum FormFieldKind: String, Codable, CaseIterable, Sendable {
+nonisolated enum FormFieldKind: String, Codable, CaseIterable, Sendable {
     case text
     case file
 }
 
-struct FormField: Identifiable, Codable, Hashable, Sendable {
+nonisolated struct FormField: Identifiable, Codable, Hashable, Sendable {
     var id: UUID = UUID()
     var key: String = ""
     var value: String = ""

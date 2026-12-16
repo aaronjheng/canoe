@@ -20,7 +20,7 @@ enum HTTPClientError: Error, LocalizedError {
 
 /// Executes a `Request` (with variables resolved) using URLSession async
 /// and returns a transient `ResponseModel`.
-enum HTTPClient {
+nonisolated enum HTTPClient {
     static let userAgent = "Canoe/1.0.0"
 
     /// Cap on the buffered response body. The body is held in memory for the
@@ -100,7 +100,7 @@ enum HTTPClient {
     /// often land just after the body handler) and the server-trust
     /// challenge. Successful bodies wait briefly for metrics; errors resume
     /// immediately so a failed send never hangs on telemetry.
-    private final class RequestTelemetry: @unchecked Sendable {
+    nonisolated private final class RequestTelemetry: @unchecked Sendable {
         private struct State {
             var continuation: CheckedContinuation<Outcome, any Error>?
             var data = Data()

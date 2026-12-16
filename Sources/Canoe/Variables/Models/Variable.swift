@@ -4,7 +4,7 @@ import Foundation
 /// Postman-style: a variable can be disabled (excluded from resolution) and
 /// marked secret (masked in the UI, but resolved the same way). `description`
 /// is documentation only - it never takes part in `{{...}}` resolution.
-struct Variable: Identifiable, Codable, Hashable, Sendable {
+nonisolated struct Variable: Identifiable, Codable, Hashable, Sendable {
     var id: UUID = UUID()
     var key: String = ""
     var value: String = ""
@@ -25,7 +25,7 @@ struct Variable: Identifiable, Codable, Hashable, Sendable {
     }
 }
 
-extension Variable {
+nonisolated extension Variable {
     /// Tolerates files written before a property existed (e.g. `isEnabled`
     /// added later) so old vault files keep loading.
     init(from decoder: any Decoder) throws {
@@ -39,7 +39,7 @@ extension Variable {
     }
 }
 
-extension Array where Element == Variable {
+nonisolated extension Array where Element == Variable {
     /// Enabled variables as a flat dictionary. Blank keys are skipped and
     /// surrounding whitespace is trimmed (matching placeholder parsing), so
     /// `{{ host }}` finds a key stored as `host`. Later entries win.

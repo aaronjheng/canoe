@@ -6,7 +6,7 @@ import Foundation
 /// only to environment variables of the same name (Postman-style scoping).
 /// Its Authorization settings are inherited by every request set to the
 /// inherit type.
-struct Collection: Identifiable, Codable, Hashable, Sendable {
+nonisolated struct Collection: Identifiable, Codable, Hashable, Sendable {
     var id: UUID = UUID()
     var workspaceID: UUID?
     var name: String = "New Collection"
@@ -63,7 +63,7 @@ struct Collection: Identifiable, Codable, Hashable, Sendable {
     }
 }
 
-extension Collection {
+nonisolated extension Collection {
     /// The folder chain containing `requestID`, innermost folder first
     /// (empty when the request sits at the collection root or its folder is
     /// unknown). Cycles in hand-edited parentFolderID data terminate the

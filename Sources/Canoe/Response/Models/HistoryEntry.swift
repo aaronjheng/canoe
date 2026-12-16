@@ -3,7 +3,7 @@ import Foundation
 /// A single entry in the request history. Per-device activity: mirrored to
 /// the machine-local SQLite store (`canoe.sqlite`, never synced) so
 /// each device keeps its own recent-activity list across relaunches.
-struct HistoryEntry: Identifiable, Hashable, Codable {
+nonisolated struct HistoryEntry: Identifiable, Hashable, Codable {
     let id = UUID()
     let requestID: UUID?
     let name: String

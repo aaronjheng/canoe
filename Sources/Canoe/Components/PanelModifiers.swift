@@ -13,7 +13,7 @@ import SwiftUI
 // NSView broadly - replacing their drawing methods broke the URL bar's
 // text layout. SwiftUI's own focus chrome is disabled at each window
 // root (see ContentView / AppDelegate).
-enum AppKitFocusRing {
+nonisolated enum AppKitFocusRing {
     // AppKit swizzles are installed once on the main thread at launch;
     // the state is intentionally process-wide.
     nonisolated(unsafe) private static var swizzled = Set<ObjectIdentifier>()

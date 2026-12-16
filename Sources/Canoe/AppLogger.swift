@@ -10,7 +10,7 @@ import OSLogHandler
 /// ```sh
 /// log stream --predicate 'subsystem == "app.canoe"'
 /// ```
-enum AppLogger {
+nonisolated enum AppLogger {
     private static let subsystem = "app.canoe"
 
     /// Installs the handler factory and has to run before the first logger

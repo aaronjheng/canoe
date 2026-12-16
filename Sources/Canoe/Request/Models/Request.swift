@@ -7,7 +7,7 @@ import Foundation
 /// String-backed storage (`method`, `type`, `bodyType`, …) keeps old vault
 /// files decoding when new cases are added; the typed computed wrappers
 /// (`httpMethod`, `requestType`, …) are what new code uses.
-struct Request: Identifiable, Codable, Hashable, Sendable {
+nonisolated struct Request: Identifiable, Codable, Hashable, Sendable {
     var id: UUID = UUID()
     var name: String = "Untitled"
     var type: String = RequestType.http.rawValue

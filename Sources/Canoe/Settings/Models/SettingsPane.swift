@@ -1,7 +1,7 @@
 import Foundation
 
 /// One pane of the Settings window, listed in its sidebar.
-enum SettingsPane: Hashable, CaseIterable {
+nonisolated enum SettingsPane: Hashable, CaseIterable {
     case general
     case appearance
     case sync

@@ -332,7 +332,7 @@ enum OAuth2Service {
     }
 
     /// Thread-safe handoff between the listener queue and the awaiting task.
-    private final class CallbackBox: @unchecked Sendable {
+    nonisolated private final class CallbackBox: @unchecked Sendable {
         typealias Outcome = Result<[String: String], any Error>
 
         private struct Slot {

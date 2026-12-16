@@ -61,7 +61,7 @@ enum FileStore {
 
 // MARK: - Shared JSON coders
 
-extension JSONEncoder {
+nonisolated extension JSONEncoder {
     static let iso: JSONEncoder = {
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
@@ -70,7 +70,7 @@ extension JSONEncoder {
     }()
 }
 
-extension JSONDecoder {
+nonisolated extension JSONDecoder {
     static let iso: JSONDecoder = {
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601

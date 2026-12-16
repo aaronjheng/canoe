@@ -18,14 +18,14 @@ import SQLite3
 actor LocalDatabase {
     /// The C API's SQLITE_TRANSIENT: the all-ones pointer sentinel telling
     /// SQLite to copy the bound string immediately.
-    private static let transient = unsafeBitCast(
+    nonisolated private static let transient = unsafeBitCast(
         OpaquePointer(bitPattern: -1), to: sqlite3_destructor_type.self)
 
     /// Schema, versioned via `user_version` for future migrations. History
     /// and drafts rewrite whole tables per save (small rows); console and
     /// response history mirror-sync by row identity so their (potentially
     /// megabyte) bodies only re-write when actually changed.
-    private static let schemaSQL = """
+    nonisolated private static let schemaSQL = """
         CREATE TABLE IF NOT EXISTS variable_overrides (
             kind TEXT NOT NULL,
             owner_id TEXT NOT NULL,
@@ -97,7 +97,7 @@ actor LocalDatabase {
         );
         """
 
-    struct Failure: Error, LocalizedError {
+    nonisolated struct Failure: Error, LocalizedError {
         let code: Int32
         let message: String
 

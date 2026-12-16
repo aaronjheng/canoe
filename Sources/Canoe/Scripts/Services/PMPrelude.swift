@@ -27,7 +27,7 @@ import Foundation
 ///
 /// The prelude is re-evaluated before each phase, so a script that clobbers
 /// globals cannot poison the next phase.
-enum PMPrelude {
+nonisolated enum PMPrelude {
     static let source = """
         "use strict";
 

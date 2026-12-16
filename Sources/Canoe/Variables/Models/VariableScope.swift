@@ -5,7 +5,7 @@ import Foundation
 /// environment together with its raw (unmerged) variables. Scopes are
 /// transient inspection models - they are never persisted.
 /// Precedence (low to high): workspace → collection → environment.
-struct VariableScope: Identifiable, Hashable, Sendable {
+nonisolated struct VariableScope: Identifiable, Hashable, Sendable {
     /// Which layer of the Postman-style hierarchy the variables come from.
     /// `rawValue` doubles as the display label.
     enum Kind: String, Hashable, Sendable {

@@ -3,7 +3,7 @@ import UniformTypeIdentifiers
 
 /// Builds `multipart/form-data` request bodies, mirroring what Postman sends
 /// for form-data rows (text fields inline, file fields with filename + MIME).
-enum MultipartForm {
+nonisolated enum MultipartForm {
     struct Part {
         let name: String
         let filename: String?
@@ -57,7 +57,7 @@ enum MultipartForm {
     }
 }
 
-extension Data {
+nonisolated extension Data {
     fileprivate mutating func append(string: String) {
         if let data = string.data(using: .utf8) {
             append(data)

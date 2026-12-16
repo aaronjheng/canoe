@@ -4,7 +4,7 @@ import Foundation
 ///
 /// Cases use lowerCamelCase to satisfy Swift API design guidelines while their
 /// raw values keep the conventional uppercase HTTP tokens.
-enum HTTPMethod: String, Codable, CaseIterable, Identifiable {
+nonisolated enum HTTPMethod: String, Codable, CaseIterable, Identifiable {
     case get = "GET"
     case post = "POST"
     case put = "PUT"

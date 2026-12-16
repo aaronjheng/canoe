@@ -5,7 +5,7 @@ import Foundation
 /// file per workspace inside the vault. Workspace variables are the widest
 /// scope: they apply to every request in the workspace and lose to
 /// collection and environment variables of the same name.
-struct Workspace: Identifiable, Codable, Hashable, Sendable {
+nonisolated struct Workspace: Identifiable, Codable, Hashable, Sendable {
     var id: UUID = UUID()
     var name: String = "My Workspace"
     var orderIndex: Int = 0
@@ -21,7 +21,7 @@ struct Workspace: Identifiable, Codable, Hashable, Sendable {
     }
 }
 
-extension Workspace {
+nonisolated extension Workspace {
     /// Tolerates files written before `variables` existed so old vault files
     /// keep loading.
     init(from decoder: any Decoder) throws {

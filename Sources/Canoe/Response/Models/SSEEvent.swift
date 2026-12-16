@@ -4,7 +4,7 @@ import Foundation
 /// `text/event-stream` response. SSE is plain HTTP framing (WhatWG
 /// "server-sent events"): the body is UTF-8 text where `data:` / `event:` /
 /// `id:` / `retry:` lines build a block that a blank line dispatches.
-struct SSEEvent: Sendable, Equatable, Identifiable {
+nonisolated struct SSEEvent: Sendable, Equatable, Identifiable {
     /// Arrival order, 0-based and chronological: the stream delivers events
     /// in order, so this doubles as the SwiftUI identity and the key the
     /// viewer's expand state hangs on.
@@ -34,7 +34,7 @@ struct SSEEvent: Sendable, Equatable, Identifiable {
     }
 }
 
-extension SSEEvent {
+nonisolated extension SSEEvent {
     /// Parses an event-stream body into its chronological events. `timeline`
     /// is the send's arrival samples (byte offset → wall-clock time) and
     /// `closedAt` the connection-close time as a safety net for offsets past

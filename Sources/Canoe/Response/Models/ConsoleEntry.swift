@@ -5,7 +5,7 @@ import Foundation
 /// Authorization applied) plus the response or error it produced.
 /// Machine-local persistence: mirrored to the machine-local SQLite store
 /// (`canoe.sqlite`, never synced) so the log survives relaunches.
-struct ConsoleEntry: Identifiable, Sendable, Codable {
+nonisolated struct ConsoleEntry: Identifiable, Sendable, Codable {
     let id = UUID()
     let date: Date
     /// The request's display name in the UI.
@@ -413,7 +413,7 @@ struct ConsoleEntry: Identifiable, Sendable, Codable {
     }
 }
 
-extension Data {
+nonisolated extension Data {
     /// Replaces every occurrence of `needle`'s UTF-8 bytes with `****`,
     /// copying whole runs between matches rather than byte by byte.
     ///

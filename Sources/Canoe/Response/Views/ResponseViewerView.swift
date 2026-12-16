@@ -1541,7 +1541,7 @@ struct ResponseViewerView: View {
         .popupPanel()
     }
 
-    private struct BodyDisplay {
+    private nonisolated struct BodyDisplay {
         let text: String
         let totalCount: Int?
         /// The resolved display language: decides the highlight grammar.

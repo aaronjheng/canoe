@@ -3,7 +3,7 @@ import Foundation
 /// Unsaved edits mirrored into the machine-local SQLite store so they
 /// survive relaunches without being written into the saved entity files. Keys are UUID strings
 /// (JSON objects need string keys).
-struct VaultDrafts: Codable {
+nonisolated struct VaultDrafts: Codable {
     var requests: [String: Request] = [:]
     var environments: [String: EnvironmentProfile] = [:]
     var workspaceVariables: [String: [Variable]] = [:]
@@ -72,7 +72,7 @@ struct VaultDrafts: Codable {
     }
 }
 
-extension KeyedDecodingContainer {
+nonisolated extension KeyedDecodingContainer {
     /// A `[String: T]` map that drops only the entries whose value fails to
     /// decode, keeping the rest of the map (and the file) usable. A malformed
     /// *container* still throws, for the same reason as `decodeLossyArray`:

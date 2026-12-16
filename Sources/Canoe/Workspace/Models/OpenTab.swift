@@ -17,7 +17,7 @@ import Foundation
 ///
 /// Codable so the tab strip survives relaunches (machine-local UI state in
 /// UserDefaults - never synced).
-enum OpenTab: Hashable, Identifiable, Sendable, Codable {
+nonisolated enum OpenTab: Hashable, Identifiable, Sendable, Codable {
     case request(UUID, UUID? = nil)
     case environment(UUID)
     case collection(UUID)
@@ -57,7 +57,7 @@ enum OpenTab: Hashable, Identifiable, Sendable, Codable {
     }
 }
 
-extension OpenTab {
+nonisolated extension OpenTab {
     private enum CaseKey: String, CodingKey {
         case request, environment, collection, folder, workspace, workspaceVariables
     }
@@ -71,7 +71,7 @@ extension OpenTab {
     }
 }
 
-extension OpenTab {
+nonisolated extension OpenTab {
     // Hand-written so the Duplicate Tab view id round-trips without losing
     // what past builds saved. The shell matches the synthesized format
     // (case name -> nested payload container), and the request view id

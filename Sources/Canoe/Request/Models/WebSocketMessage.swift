@@ -6,7 +6,7 @@ import Foundation
 /// selector): text flavors with syntax highlighting plus binary flavors
 /// entered as Base64 or hexadecimal. Raw-string storage so a saved message
 /// or draft written by a future format keeps decoding.
-enum WebSocketMessageFormat: String, Codable, CaseIterable, Identifiable, Sendable {
+nonisolated enum WebSocketMessageFormat: String, Codable, CaseIterable, Identifiable, Sendable {
     case text
     case json
     case xml
@@ -99,7 +99,7 @@ enum WebSocketMessageFormat: String, Codable, CaseIterable, Identifiable, Sendab
 /// The composed message the editor holds: the text and its format. Kept as
 /// in-memory session state per request (like the message log), so it
 /// survives tab switches within the app session but not a relaunch.
-struct WebSocketMessageDraft: Equatable, Sendable {
+nonisolated struct WebSocketMessageDraft: Equatable, Sendable {
     var text: String = ""
     var format: WebSocketMessageFormat = .text
     /// The saved message the editor is bound to (Postman binds the editor
@@ -111,7 +111,7 @@ struct WebSocketMessageDraft: Equatable, Sendable {
 /// Standard hexdump rendering (`hexdump -C` layout) for the message detail's
 /// Show Hexdump mode: 16 bytes per row, offset column, hex pairs, ASCII
 /// gutter.
-enum WebSocketHexDump {
+nonisolated enum WebSocketHexDump {
     static func string(for data: Data, byteLimit: Int = 4_096) -> String {
         let bytes = data.prefix(byteLimit)
         var lines: [String] = []
@@ -144,7 +144,7 @@ enum WebSocketHexDump {
 /// A message saved with the request (Postman's Saved messages): composed
 /// once, loaded back into the editor, and resent later. Persisted inside
 /// the request (collection file), like every other request field.
-struct WebSocketSavedMessage: Identifiable, Codable, Hashable, Sendable {
+nonisolated struct WebSocketSavedMessage: Identifiable, Codable, Hashable, Sendable {
     var id: UUID = UUID()
     var name: String = ""
     /// Raw `WebSocketMessageFormat` string so future formats keep decoding.
@@ -169,7 +169,7 @@ struct WebSocketSavedMessage: Identifiable, Codable, Hashable, Sendable {
 
 /// Where the request's WebSocket connection stands. Shown by the message
 /// pane's status badge and by the editor's Connect/Disconnect button.
-enum WebSocketConnectionState: Equatable, Sendable {
+nonisolated enum WebSocketConnectionState: Equatable, Sendable {
     case idle
     case connecting
     case connected(since: Date, subprotocol: String?)
@@ -204,7 +204,7 @@ enum WebSocketConnectionState: Equatable, Sendable {
 /// frame, a received frame, or a system line (connected, closed, error,
 /// ping/pong). Transient - the log lives in memory for the app session and
 /// is never persisted.
-struct WebSocketLogEntry: Identifiable, Sendable {
+nonisolated struct WebSocketLogEntry: Identifiable, Sendable {
     enum Direction: Sendable {
         case sent
         case received

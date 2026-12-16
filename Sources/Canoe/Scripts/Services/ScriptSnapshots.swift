@@ -4,7 +4,7 @@ import Foundation
 /// JS prelude parses them (see `PMPrelude`). Everything stays UNRESOLVED:
 /// `{{placeholder}}` text passes through raw, matching Postman's
 /// `pm.request` semantics (the request definition, not the sent bytes).
-struct ScriptRequestSnapshot: Codable, Sendable {
+nonisolated struct ScriptRequestSnapshot: Codable, Sendable {
     var url: String
     var method: String
     /// Enabled header rows keyed by the lowercased name (last one wins).
@@ -17,7 +17,7 @@ struct ScriptRequestSnapshot: Codable, Sendable {
     var id: String
 }
 
-struct ScriptResponseSnapshot: Codable, Sendable {
+nonisolated struct ScriptResponseSnapshot: Codable, Sendable {
     var code: Int
     var status: String
     var headers: [String: String]
@@ -27,7 +27,7 @@ struct ScriptResponseSnapshot: Codable, Sendable {
     var responseSize: Int
 }
 
-enum ScriptSnapshots {
+nonisolated enum ScriptSnapshots {
     /// Standard HTTP reason phrases (URLSession does not surface the
     /// server's own phrase, so the canonical one is synthesized for
     /// `pm.response.status`).

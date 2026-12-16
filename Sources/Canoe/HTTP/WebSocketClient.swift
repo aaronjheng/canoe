@@ -39,7 +39,7 @@ enum WebSocketClientError: Error, LocalizedError {
 /// mutex-guarded, and the class is `@unchecked Sendable` for the same
 /// reason `HTTPClient`'s `SessionBox` is. Events hop to the consumer's
 /// actor through the handler (`AppStore` wraps it in `Task { @MainActor }`).
-final class WebSocketConnection: NSObject, @unchecked Sendable {
+nonisolated final class WebSocketConnection: NSObject, @unchecked Sendable {
     /// Everything the message pane reacts to. One connection delivers at
     /// most one `open` and one `closed`.
     enum Event: Sendable {
@@ -308,7 +308,7 @@ final class WebSocketConnection: NSObject, @unchecked Sendable {
 
 // MARK: - URLSessionWebSocketDelegate
 
-extension WebSocketConnection: URLSessionWebSocketDelegate, URLSessionTaskDelegate {
+nonisolated extension WebSocketConnection: URLSessionWebSocketDelegate, URLSessionTaskDelegate {
     func urlSession(
         _ session: URLSession,
         webSocketTask: URLSessionWebSocketTask,

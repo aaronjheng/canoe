@@ -9,7 +9,7 @@ import Foundation
 /// `DynamicVariables`) generate a fresh value per occurrence when the key
 /// is not user-defined. Unknown placeholders are left untouched so the user
 /// can see what is missing.
-enum VariableResolver {
+nonisolated enum VariableResolver {
     private static let pattern = #"\{\{\s*([^}]+?)\s*\}\}"#
 
     /// Compiled once - the old code rebuilt the regex on every call, i.e.

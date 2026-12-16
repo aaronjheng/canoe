@@ -2,7 +2,7 @@ import Foundation
 import Logging
 
 /// A cookie value persisted between launches. Machine-local only (never synced).
-struct StoredCookie: Codable, Hashable, Sendable {
+nonisolated struct StoredCookie: Codable, Hashable, Sendable {
     var name: String
     var value: String
     var domain: String
@@ -200,7 +200,7 @@ actor CookieStore {
     }
 }
 
-extension StoredCookie {
+nonisolated extension StoredCookie {
     func domainMatches(_ host: String) -> Bool {
         let lowercasedDomain = domain.lowercased()
         if lowercasedDomain == host { return true }

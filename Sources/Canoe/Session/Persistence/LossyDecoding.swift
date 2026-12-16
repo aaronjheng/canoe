@@ -16,7 +16,7 @@ import Synchronization
 /// the file without it - which is why every drop is counted (see
 /// `DroppedElementCounter`) and surfaced to the user instead of quietly
 /// shrinking their vault.
-struct Lossy<T: Decodable>: Decodable {
+nonisolated struct Lossy<T: Decodable>: Decodable {
     let value: T?
 
     init(from decoder: any Decoder) throws {
@@ -35,7 +35,7 @@ struct Lossy<T: Decodable>: Decodable {
 /// would be a lie; the honest unit is "rows dropped during this load", read
 /// once by `VaultStore` after the batch finishes. The counter is mutex-guarded
 /// because the load runs off the main actor.
-final class DroppedElementCounter: @unchecked Sendable {
+nonisolated final class DroppedElementCounter: @unchecked Sendable {
     static let shared = DroppedElementCounter()
 
     private let count = Mutex<Int>(0)
@@ -53,7 +53,7 @@ final class DroppedElementCounter: @unchecked Sendable {
     }
 }
 
-extension KeyedDecodingContainer {
+nonisolated extension KeyedDecodingContainer {
     /// Decodes an array of `T`, dropping the elements that fail. An absent
     /// key decodes as an empty array, same as a plain `decodeIfPresent`.
     ///

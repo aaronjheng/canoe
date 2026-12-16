@@ -3,7 +3,7 @@ import Foundation
 /// A named set of variables that can be substituted into requests using
 /// the `{{variable}}` syntax. Persisted as one JSON file per environment.
 /// Environments are workspace-scoped: each belongs to exactly one workspace.
-struct EnvironmentProfile: Identifiable, Codable, Hashable, Sendable {
+nonisolated struct EnvironmentProfile: Identifiable, Codable, Hashable, Sendable {
     var id: UUID = UUID()
     var name: String = "New Environment"
     var orderIndex: Int = 0

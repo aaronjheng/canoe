@@ -6,7 +6,7 @@ import Foundation
 /// injected into a header or the query string), or Digest (an
 /// MD5/SHA-256 challenge-response handshake). Values support
 /// `{{variable}}` substitution and are resolved at send time.
-enum AuthType: String, Codable, CaseIterable, Identifiable, Sendable {
+nonisolated enum AuthType: String, Codable, CaseIterable, Identifiable, Sendable {
     /// Takes the Authorization from the parent collection.
     case inherit
     case none
@@ -33,7 +33,7 @@ enum AuthType: String, Codable, CaseIterable, Identifiable, Sendable {
 
 /// Where an API Key helper injects its key/value pair (Postman's
 /// "Add param to" selector).
-enum ApiKeyLocation: String, Codable, CaseIterable, Identifiable, Sendable {
+nonisolated enum ApiKeyLocation: String, Codable, CaseIterable, Identifiable, Sendable {
     case header
     case query
 
@@ -51,7 +51,7 @@ enum ApiKeyLocation: String, Codable, CaseIterable, Identifiable, Sendable {
 /// fields each helper needs. Values support `{{variable}}` substitution
 /// and are resolved when a request is sent. Requests set to the
 /// `.inherit` type take their Authorization from here.
-struct Authorization: Codable, Hashable, Sendable {
+nonisolated struct Authorization: Codable, Hashable, Sendable {
     var type: AuthType = .none
     var username: String = ""
     var password: String = ""
@@ -270,7 +270,7 @@ struct Authorization: Codable, Hashable, Sendable {
 /// One fetched OAuth 2.0 token (Postman's Available Tokens entry): the
 /// access token plus whatever the token response offered alongside it.
 /// Stored inside the owning request/collection/folder's auth fields.
-struct OAuth2Token: Identifiable, Codable, Hashable, Sendable {
+nonisolated struct OAuth2Token: Identifiable, Codable, Hashable, Sendable {
     var id: UUID = UUID()
     /// Empty means the fetched-at timestamp names it in the UI.
     var name: String = ""
@@ -336,7 +336,7 @@ struct OAuth2Token: Identifiable, Codable, Hashable, Sendable {
 /// The OAuth 2.0 grant types Canoe implements - Postman's full set:
 /// the two authorization-code variants, implicit, resource-owner password,
 /// and client credentials.
-enum OAuth2Grant: String, Codable, CaseIterable, Identifiable, Sendable {
+nonisolated enum OAuth2Grant: String, Codable, CaseIterable, Identifiable, Sendable {
     case authorizationCode = "authorization_code"
     case authorizationCodePKCE = "authorization_code_pkce"
     case implicit = "implicit"
@@ -381,7 +381,7 @@ enum OAuth2Grant: String, Codable, CaseIterable, Identifiable, Sendable {
 /// request's Authorization: Request → Folder → Collection, first level whose
 /// settings are not set to inherit. Names the owner so the UI can say where
 /// the settings come from.
-struct AuthorizationSource: Sendable {
+nonisolated struct AuthorizationSource: Sendable {
     /// Which level of the hierarchy provides the settings.
     enum Kind: Sendable {
         case folder

@@ -4,7 +4,7 @@ import UniformTypeIdentifiers
 
 /// A protocol for editable key/value rows (query params and headers share the
 /// same UI).
-protocol KVItem: Identifiable, Hashable {
+nonisolated protocol KVItem: Identifiable, Hashable {
     var id: UUID { get set }
     var key: String { get set }
     var value: String { get set }

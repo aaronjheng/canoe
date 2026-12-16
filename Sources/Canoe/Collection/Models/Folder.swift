@@ -3,7 +3,7 @@ import Foundation
 /// A folder inside a collection. Folders can nest arbitrarily deep via
 /// `parentFolderID` (nil means the folder sits at the collection root),
 /// mirroring Postman's folder-in-folder organisation.
-struct Folder: Identifiable, Codable, Hashable, Sendable {
+nonisolated struct Folder: Identifiable, Codable, Hashable, Sendable {
     var id: UUID = UUID()
     var name: String = "New Folder"
     var orderIndex: Int = 0

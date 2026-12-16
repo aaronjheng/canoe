@@ -4,7 +4,7 @@ import Foundation
 /// Codable so the response's persisted snapshot keeps its Network panel
 /// data; only ever written to the machine-local response-history mirror,
 /// never to the synced vault.
-struct NetworkInfo: Sendable, Equatable, Codable {
+nonisolated struct NetworkInfo: Sendable, Equatable, Codable {
     var httpVersion: String?
     var localAddress: String?
     var remoteAddress: String?
@@ -29,7 +29,7 @@ struct NetworkInfo: Sendable, Equatable, Codable {
 
 /// Request/response byte breakdown shown by the response Size panel
 /// (Postman-style). Codable like `NetworkInfo` for the persisted snapshot.
-struct SizeInfo: Sendable, Equatable, Codable {
+nonisolated struct SizeInfo: Sendable, Equatable, Codable {
     var requestHeaders: Int
     var requestBody: Int
     var responseHeaders: Int
@@ -43,7 +43,7 @@ struct SizeInfo: Sendable, Equatable, Codable {
 /// DevTools-style phases, from task metrics). Codable like `NetworkInfo`
 /// for the persisted snapshot. Absent phases (e.g. no DNS on a reused
 /// connection) stay nil and are omitted from the panel.
-struct TimingInfo: Sendable, Equatable, Codable {
+nonisolated struct TimingInfo: Sendable, Equatable, Codable {
     var dns: TimeInterval?
     var tcp: TimeInterval?
     var tls: TimeInterval?
@@ -59,7 +59,7 @@ struct TimingInfo: Sendable, Equatable, Codable {
 /// than `Date` because the response mirror's `.iso8601` date strategy
 /// rounds to whole seconds - and the event pane's `HH:mm:ss.SSS` column
 /// exists precisely for the sub-second spacing between events.
-struct SSEStreamSample: Sendable, Equatable, Codable {
+nonisolated struct SSEStreamSample: Sendable, Equatable, Codable {
     let millis: Int64
     let bytes: Int
 
@@ -73,7 +73,7 @@ struct SSEStreamSample: Sendable, Equatable, Codable {
 /// machine-local response-history mirror (never the synced vault): the
 /// identity is regenerated on every decode, so `id` is excluded from the
 /// JSON entirely - the shape sent to disk is exactly the stored fields.
-struct ResponseModel: Identifiable, Sendable, Codable {
+nonisolated struct ResponseModel: Identifiable, Sendable, Codable {
     let id = UUID()
     let statusCode: Int
     let headers: [HTTPHeader]
@@ -590,7 +590,7 @@ struct ResponseModel: Identifiable, Sendable, Codable {
     }
 }
 
-extension Int64 {
+nonisolated extension Int64 {
     /// Postman-style byte label ("373 B", "2.26 KB", "0 B"): decimal
     /// 1000-based units like `ByteCountFormatter`'s file style, but small
     /// counts stay abbreviated ("373 B") instead of spelled out ("373
@@ -624,7 +624,7 @@ extension Int64 {
     }
 }
 
-extension TimeInterval {
+nonisolated extension TimeInterval {
     /// Postman-style duration label ("123 ms", "1.23 s"). The decimal point
     /// is fixed regardless of locale so timings read the same on every Mac;
     /// shared by the response metrics and the console log.
@@ -651,7 +651,7 @@ extension TimeInterval {
 /// `HTTPURLResponse.localizedString(forStatusCode:)` returns lowercase
 /// descriptions ("no error", "not found") instead, so display code uses
 /// this. Unlisted codes fall back to the system string, capitalized.
-func httpReasonPhrase(for statusCode: Int) -> String {
+nonisolated func httpReasonPhrase(for statusCode: Int) -> String {
     switch statusCode {
     case 100: "Continue"
     case 101: "Switching Protocols"

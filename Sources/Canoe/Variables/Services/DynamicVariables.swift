@@ -18,7 +18,7 @@ import Foundation
 /// would balloon a body). Postman's descriptions are the summaries of
 /// record; the Help sheet (Help ▸ Dynamic Variables) renders `entries`
 /// as-is, so new entries need no UI work.
-enum DynamicVariables {
+nonisolated enum DynamicVariables {
     /// One dynamic variable: its `$key` (the completion candidate and the
     /// exact resolver key), a one-line explanation shown by the Help sheet
     /// and the completion tooltip, and the generator. Generators only touch

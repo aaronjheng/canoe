@@ -11,7 +11,7 @@ import Foundation
 /// `qop=auth` (and the no-qop legacy form) are supported; `auth-int` is
 /// declined (it requires hashing the body mid-stream and no core Postman
 /// auth helper offers it either).
-enum DigestAuth {
+nonisolated enum DigestAuth {
     /// Builds the `Authorization` header value for `challenge`, or nil when
     /// the challenge cannot be honored (no nonce, unsupported algorithm or
     /// qop, empty username+password).
