@@ -1,7 +1,6 @@
 import Foundation
 
 /// AppStore environment management: CRUD and activation.
-@MainActor
 extension AppStore {
     // MARK: - Environments
 

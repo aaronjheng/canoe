@@ -4,7 +4,6 @@ import Synchronization
 
 /// Central app state. Coordinates the vault (loading/saving) with UI
 /// selection, request execution, history, and open tabs.
-@MainActor
 @Observable
 final class AppStore {
     let vault = VaultStore()

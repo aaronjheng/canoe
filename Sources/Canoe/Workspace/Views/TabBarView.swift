@@ -1090,7 +1090,6 @@ private struct PreviewTitleStyle: ViewModifier {
 
 /// Whether the tab's underlying entity has unsaved modifications. Shared by
 /// the tab pill's dirty dot and the drawer's rows.
-@MainActor
 private func isTabDirty(_ tab: OpenTab, store: AppStore) -> Bool {
     switch tab {
     case .request(let id, _):

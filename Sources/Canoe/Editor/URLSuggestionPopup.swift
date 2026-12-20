@@ -76,7 +76,6 @@ struct URLSuggestionList: View {
 /// Sibling of `VariableCompletionController` - same panel pattern, but the
 /// session opens on focus (not on a `{{` fragment) and accepting replaces
 /// the whole field text, which re-runs the URL bar's query parsing.
-@MainActor
 final class URLSuggestionController: NSObject {
     private var candidates: [URLSuggestion] = []
     private var matches: [URLSuggestion] = []

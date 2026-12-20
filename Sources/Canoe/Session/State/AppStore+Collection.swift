@@ -27,7 +27,6 @@ struct ScopedScripts: Equatable, Sendable {
 
 /// AppStore collection and folder management, plus the Authorization
 /// inheritance chain (Request -> Folder -> Collection).
-@MainActor
 extension AppStore {
     /// The collection that owns `request` (every request lives in exactly
     /// one collection; folders only organize the tree).

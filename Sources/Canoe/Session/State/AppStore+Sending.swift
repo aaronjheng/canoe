@@ -5,7 +5,6 @@ import Synchronization
 
 /// AppStore request sending: per-request responses and history (persisted),
 /// global history, and the console (network log).
-@MainActor
 extension AppStore {
 
     /// The response displayed for the request's tab: the latest one, or an

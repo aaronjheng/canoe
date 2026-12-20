@@ -2,7 +2,6 @@ import Observation
 
 /// One settings window's session. Browser semantics: choosing a pane truncates
 /// what was ahead, and re-choosing it is not a move.
-@MainActor
 @Observable
 final class SettingsNavigationState {
     private var history: [SettingsPane] = [.appearance]

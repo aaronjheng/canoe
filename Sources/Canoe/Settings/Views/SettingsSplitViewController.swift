@@ -3,7 +3,6 @@ import SwiftUI
 
 /// A real `NSSplitViewController` so the toolbar can use
 /// `.sidebarTrackingSeparator`.
-@MainActor
 final class SettingsSplitViewController: NSSplitViewController {
     init(sidebar: some View, detail: some View) {
         super.init(nibName: nil, bundle: nil)

@@ -11,7 +11,6 @@ import Observation
 ///
 /// Machine-local file storage with no sync today. If sync is ever needed it
 /// must be designed explicitly per item.
-@MainActor
 @Observable
 final class SettingsStore {
     static let shared = SettingsStore()

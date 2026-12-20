@@ -378,7 +378,6 @@ struct IconSwitcher: View {
 /// acknowledgement outlive the content it certified (a replaced response,
 /// a changed row value, a disappearing view) - and so does the holder's
 /// own destruction: a recycled row's timer never outlives its holder.
-@MainActor
 @Observable
 final class CopyAcknowledgement {
     /// How long the checkmark stays up. One window for the whole app.
@@ -417,7 +416,6 @@ final class CopyAcknowledgement {
 
 /// Single-file open panel shared by the binary body editor and form-data
 /// file rows (the sandbox is disabled, so the path is read directly).
-@MainActor
 func openFilePanel() -> URL? {
     let panel = NSOpenPanel()
     panel.canChooseFiles = true

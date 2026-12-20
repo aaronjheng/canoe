@@ -181,7 +181,6 @@ struct CodeEditor: View {
 /// Bridges Canoe's `VariableCompletionController` onto the generic editor's
 /// opaque `EditorSuggestControlling` protocol - pure forwarding, no
 /// state of its own.
-@MainActor
 private final class VariableCompletionBridge: EditorSuggestControlling {
     private let controller = VariableCompletionController()
 

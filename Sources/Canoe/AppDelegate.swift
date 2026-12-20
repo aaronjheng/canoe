@@ -12,7 +12,6 @@ private enum UtilityPanel: Hashable {
     case dynamicVariables
 }
 
-@MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     let appStore = AppStore()
     private var window: NSWindow?

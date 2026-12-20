@@ -26,7 +26,6 @@ enum VaultLocationError: Error, LocalizedError {
 /// holding every workspace/collection/environment as a JSON file, plus
 /// loading and persisting changes. The vault layout is intentionally plain
 /// files so a future Git-based sync can be layered on top.
-@MainActor
 @Observable
 final class VaultStore {
     /// The app's own folder inside Application Support (and iCloud Drive):

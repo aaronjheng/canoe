@@ -3,7 +3,6 @@ import Foundation
 /// AppStore scripts: the QuickJS engine behind request-level pre-request
 /// and post-response scripts (Postman's Pre-request / Tests tabs), driven
 /// by the send pipeline in `AppStore+Sending`.
-@MainActor
 extension AppStore {
     /// Runs the pre-request phase. Throws only when the engine itself is
     /// unavailable (initialization failed) - the send aborts with an error

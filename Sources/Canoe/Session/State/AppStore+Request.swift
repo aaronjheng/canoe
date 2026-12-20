@@ -9,7 +9,6 @@ struct RequestSaveContext: Identifiable {
 
 /// AppStore request management: CRUD, ordering, and unsaved-draft tracking
 /// mirrored to the local store.
-@MainActor
 extension AppStore {
     // MARK: - Requests
 

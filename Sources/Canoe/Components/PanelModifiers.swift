@@ -52,7 +52,6 @@ nonisolated enum AppKitFocusRing {
         installFieldEditorHook()
     }
 
-    @MainActor
     static func prepare(in window: NSWindow) {
         let probe = NSTextField(frame: NSRect(x: -100, y: -100, width: 1, height: 1))
         probe.isEditable = true
@@ -147,7 +146,6 @@ nonisolated enum AppKitFocusRing {
 ///   nothing is accumulated. Nested controls (the "…" pill inside a row's
 ///   trailing actions) simply register their own frame and light up together
 ///   with their row.
-@MainActor
 final class HoverSpace {
     /// The coordinate space this instance owns; unique per instance.
     let name = "hover.\(UUID().uuidString)"

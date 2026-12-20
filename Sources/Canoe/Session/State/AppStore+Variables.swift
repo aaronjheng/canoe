@@ -2,7 +2,6 @@ import Foundation
 
 /// AppStore variable scope: merged variables, per-scope inspection, and
 /// `{{placeholder}}` usage analysis for requests.
-@MainActor
 extension AppStore {
     /// Merged variables in scope for a request (Postman-style precedence:
     /// environment > collection > workspace). Used for placeholder resolution

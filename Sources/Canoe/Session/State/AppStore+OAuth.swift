@@ -9,7 +9,6 @@ import Foundation
 /// opening a browser unprompted from a send is a side effect Canoe does not
 /// take, so an expired interactive token is sent as-is and the server's 401
 /// answers it (a console note explains why).
-@MainActor
 extension AppStore {
 
     /// Where the effective Authorization for a request actually lives: its

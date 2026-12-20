@@ -1837,7 +1837,6 @@ extension AppStore {
     ///   middle = no-op (collections do not nest).
     /// - collection onto a request/folder row: no-op (a collection is a
     ///   top-level container).
-    @MainActor
     fileprivate func commitSidebarDrop(
         draggedID: UUID,
         draggedKind: String,

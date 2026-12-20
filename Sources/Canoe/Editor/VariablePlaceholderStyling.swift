@@ -8,7 +8,6 @@ import SwiftUI
 
 /// Shared `{{variable}}` tinting for the AppKit-backed editors
 /// (`VariableHighlightEditor` and `CodeEditor`).
-@MainActor
 enum VariablePlaceholderStyling {
     /// The full attributed value for `text`: mono font, optional syntax
     /// foreground colors, plus tinted `{{variable}}` runs.

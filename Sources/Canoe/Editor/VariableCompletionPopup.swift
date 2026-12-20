@@ -149,7 +149,6 @@ struct VariableSuggestionList: View {
 /// `{{variable}}` domain onto the generic engine. The trigger universe is
 /// the scope-derived `VariableSuggestion` list; the word universe carries
 /// the header-keys suggestions. NOT part of Plume.
-@MainActor
 final class VariableCompletionController: NSObject {
     private let engine = SuggestController(openToken: "{{", closeToken: "}}")
 
@@ -208,7 +207,6 @@ final class VariableCompletionController: NSObject {
     }
 }
 
-@MainActor
 extension VariableSuggestion {
     /// Strips the Canoe metadata Plume's generic rows don't render (scope
     /// kind/name, secret flag); the summary rides along.

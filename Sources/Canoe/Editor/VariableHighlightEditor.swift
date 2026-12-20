@@ -469,7 +469,6 @@ private struct SingleLineField<FocusValue: Hashable>: NSViewRepresentable {
 
     /// Takes first responder and collapses the fresh session's select-all to
     /// a caret at the end of the text.
-    @MainActor
     private static func focusField(_ field: NSTextField) {
         field.window?.makeFirstResponder(field)
         if let editor = field.currentEditor() as? NSTextView {
@@ -486,7 +485,6 @@ private struct SingleLineField<FocusValue: Hashable>: NSViewRepresentable {
         coordinator.parent.onFocusChange?(false)
     }
 
-    @MainActor
     final class Coordinator: NSObject, NSTextFieldDelegate {
         fileprivate var parent: SingleLineField
         fileprivate var lastVariables: [String: String] = [:]
@@ -898,7 +896,6 @@ private struct WrappingURLField<FocusValue: Hashable>: NSViewRepresentable {
         coordinator.urlCompletion.hide()
     }
 
-    @MainActor
     final class Coordinator: NSObject, NSTextViewDelegate {
         fileprivate var parent: WrappingURLField
         fileprivate var lastVariables: [String: String] = [:]
@@ -1304,7 +1301,6 @@ private struct MultiLineField<FocusValue: Hashable>: NSViewRepresentable {
         coordinator.completion.hide()
     }
 
-    @MainActor
     final class Coordinator: NSObject, NSTextViewDelegate {
         fileprivate var parent: MultiLineField
         fileprivate var lastVariables: [String: String] = [:]

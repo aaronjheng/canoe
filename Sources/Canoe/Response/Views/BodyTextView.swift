@@ -39,7 +39,6 @@ struct BodyTextView: NSViewRepresentable {
         }
     }
 
-    @MainActor
     final class Coordinator: NSObject {
         var onScrolledPastTop: ((Bool) -> Void)?
         var isPastTop = false
@@ -347,7 +346,6 @@ struct BodyTextView: NSViewRepresentable {
     /// palette entries, accent washes at find-highlight opacity included.
     /// Colors come from whichever scope the producer wrote; anything else
     /// (fonts, styles) is intentionally left to the view's own settings.
-    @MainActor
     private static func nsAttributed(_ attributed: AttributedString) -> NSAttributedString {
         let ns = NSMutableAttributedString(string: String(attributed.characters))
         for run in attributed.runs {
@@ -383,7 +381,6 @@ struct BodyTextView: NSViewRepresentable {
     /// Paragraph geometry for each logical line, keyed by the line's leading
     /// whitespace. Pretty-printed bodies repeat a handful of indent levels,
     /// so lines coming out of the same indent share one style instance.
-    @MainActor
     private static var lineStyles: [String: NSParagraphStyle] = [:]
 
     /// VS Code-style wrapped-body geometry, attached as one paragraph style
@@ -399,7 +396,6 @@ struct BodyTextView: NSViewRepresentable {
     ///   up), which read as ragged jumps on JSON bodies; breaking at glyphs
     ///   fills every row to the pane edge, matching how editors wrap a
     ///   long token.
-    @MainActor
     private static func lineStyle(forIndent indent: String) -> NSParagraphStyle {
         if let cached = lineStyles[indent] { return cached }
         let paragraph = NSMutableParagraphStyle()
@@ -419,7 +415,6 @@ struct BodyTextView: NSViewRepresentable {
 
     /// Walks `ns` one logical line at a time and attaches the line's paragraph
     /// style (see `lineStyle`) over its text range.
-    @MainActor
     private static func applyWrappingParagraphs(to ns: NSMutableAttributedString) {
         let text = ns.string as NSString
         let length = text.length

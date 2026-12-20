@@ -19,7 +19,6 @@ enum AppAppearance: Int, CaseIterable {
         }
     }
 
-    @MainActor
     func apply() {
         NSApp.appearance = nsAppearance
     }
@@ -32,7 +31,6 @@ enum AppAppearance: Int, CaseIterable {
         }
     }
 
-    @MainActor
     func applyToWindow(_ window: NSWindow) {
         window.appearance = nsAppearance
     }

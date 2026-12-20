@@ -63,7 +63,6 @@ struct DropdownRow: Identifiable {
 /// (closures capture the current store state), the host overlay renders the
 /// panel at the trigger's anchor - window-level, so scroll views and pane
 /// boundaries never clip it.
-@MainActor
 @Observable
 final class DropdownCoordinator {
     struct Presentation: Identifiable {

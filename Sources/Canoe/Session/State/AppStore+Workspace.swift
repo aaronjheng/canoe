@@ -1,7 +1,6 @@
 import Foundation
 
 /// AppStore workspace management: create, delete, activate, and persist workspaces.
-@MainActor
 extension AppStore {
     // MARK: - Workspaces
 

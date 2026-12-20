@@ -6,7 +6,6 @@ import Synchronization
 /// frames, and the in-memory message log (Postman's WebSocket request
 /// experience - Connect, message editor, message list). State and logs are
 /// keyed by REQUEST id, so Duplicate Tab views share one session.
-@MainActor
 extension AppStore {
 
     // MARK: - Read model

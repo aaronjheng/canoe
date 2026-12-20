@@ -2,7 +2,6 @@ import AppKit
 
 /// AppKit, not SwiftUI's `.toolbar`: that only reaches a window owned by a
 /// SwiftUI `Scene`.
-@MainActor
 final class SettingsToolbarController: NSObject, NSToolbarDelegate {
     private static let back = NSToolbarItem.Identifier("SettingsBack")
     private static let forward = NSToolbarItem.Identifier("SettingsForward")

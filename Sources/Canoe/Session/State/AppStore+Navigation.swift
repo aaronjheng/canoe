@@ -48,7 +48,6 @@ struct BreadcrumbCrumb: Identifiable, Hashable, Sendable {
 
 /// AppStore navigation: sidebar expansion, inspector panels, open tabs,
 /// tree helpers, and sidebar filtering.
-@MainActor
 extension AppStore {
     // MARK: - Inspector panels
 
