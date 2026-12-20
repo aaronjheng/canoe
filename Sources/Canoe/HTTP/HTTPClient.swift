@@ -707,6 +707,13 @@ nonisolated enum HTTPClient {
     /// settings (the request's own, or the parent collection's when it
     /// inherits - see `AppStore.authorizationForRequest`); a manually set
     /// Authorization header always wins over the helper.
+    ///
+    /// `@concurrent` keeps the whole send - body building (multipart reads
+    /// and encodes files up to the 100 MB cap) and response assembly - on
+    /// the concurrent executor, exactly where it ran before approachable
+    /// concurrency made nonisolated async functions run on the caller's
+    /// actor (the main actor for every send).
+    @concurrent
     static func send(
         request: Request,
         variables: [String: String],
