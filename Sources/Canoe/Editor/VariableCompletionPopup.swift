@@ -208,6 +208,7 @@ final class VariableCompletionController: NSObject {
     }
 }
 
+@MainActor
 extension VariableSuggestion {
     /// Strips the Canoe metadata Plume's generic rows don't render (scope
     /// kind/name, secret flag); the summary rides along.

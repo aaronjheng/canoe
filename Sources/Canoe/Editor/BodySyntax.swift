@@ -9,7 +9,8 @@ import SwiftUI
 /// between them. `{{variable}}` background tints compose on top of the
 /// foreground colors independently. The Scripts tab's editors reuse the
 /// `.javascript` case.
-nonisolated enum BodySyntax {
+@MainActor
+enum BodySyntax {
     case plain
     case json
     case xml
@@ -29,7 +30,8 @@ nonisolated enum BodySyntax {
 // Canoe-facing shims over the package's profile-based API, keeping the
 // historical call surface (`syntax:`) alive for the response viewer and the
 // WebSocket log views.
-nonisolated extension SyntaxHighlight {
+@MainActor
+extension SyntaxHighlight {
     static func attributedText(_ source: String, syntax: BodySyntax) -> AttributedString {
         attributedText(source, profile: syntax.profile)
     }

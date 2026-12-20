@@ -463,14 +463,20 @@ struct ResponseViewerView: View {
         let deferred =
             !isEventStream && cached == nil && !isPreview && !isHex
             && response.body.count > Self.syncRenderBodyBytes
-        let render: (display: BodyDisplay, attributed: AttributedString)?
+        let render: BodyRender?
         if let cached {
-            render = (cached.display, cached.attributed)
+            render = cached
         } else if isPreview || isHex || deferred || isEventStream {
             render = nil
         } else {
-            render = Self.computeBodyRender(
+            // Small bodies compute synchronously: the decode is cheap, and
+            // the paint walks run on the main actor over the capped text.
+            let display = Self.computeBodyRender(
                 response, prettify: bodyMode == .pretty, language: bodyLanguage)
+            render = BodyRender(
+                display: display,
+                attributed: SyntaxHighlight.attributedText(
+                    display.text, syntax: display.syntax))
         }
         let display = render?.display ?? BodyDisplay(text: "", totalCount: nil, language: .text)
         let renderedAttributed = render?.attributed ?? AttributedString("")
@@ -512,13 +518,19 @@ struct ResponseViewerView: View {
                         // check drops results for keys that moved on.
                         let prettify = bodyMode == .pretty
                         let language = bodyLanguage
-                        let rendered = await Task.detached(priority: .userInitiated) { () -> BodyRender in
-                            let computed = Self.computeBodyRender(
+                        let rendered = await Task.detached(priority: .userInitiated) { () -> BodyDisplay in
+                            Self.computeBodyRender(
                                 response, prettify: prettify, language: language)
-                            return BodyRender(display: computed.display, attributed: computed.attributed)
                         }.value
+                        // Paint after the detached decode: Plume's paint walks
+                        // are main-actor isolated, and the input is capped at
+                        // `bodyDisplayLimit`, so this stays cheap on the main
+                        // thread the decode already paid for.
+                        let attributed = SyntaxHighlight.attributedText(
+                            rendered.text, syntax: rendered.syntax)
                         if !Task.isCancelled {
-                            bodyRenderPublish(key, rendered)
+                            bodyRenderPublish(
+                                key, BodyRender(display: rendered, attributed: attributed))
                         }
                     } else {
                         bodyRenderPublish(
@@ -1590,13 +1602,15 @@ struct ResponseViewerView: View {
         var hexRows: [HexRow]?
     }
 
-    /// The body as this pane shows it, computed once per render key: the
-    /// current mode's text (data-type selector applied, capped at
-    /// `bodyDisplayLimit` characters) and its highlighted form. Pure over
-    /// value inputs, so the heavy path runs on a background task.
+    /// The body text as this pane shows it, computed once per render key:
+    /// the current mode's text (data-type selector applied, capped at
+    /// `bodyDisplayLimit` characters). Pure over value inputs, so the heavy
+    /// decode runs on a background task; syntax painting (Plume's paint
+    /// walks are main-actor) happens on the caller side over the capped
+    /// text.
     nonisolated private static func computeBodyRender(
         _ response: ResponseModel, prettify: Bool, language: BodyLanguage
-    ) -> (display: BodyDisplay, attributed: AttributedString) {
+    ) -> BodyDisplay {
         // One decode answers both questions the pane has - the resolved
         // language and its text - so they come from one parse.
         let decoded = response.bodyText(prettify: prettify, language: language)
@@ -1616,8 +1630,7 @@ struct ResponseViewerView: View {
         } else {
             display = BodyDisplay(text: decoded.text, totalCount: nil, language: decoded.language)
         }
-        let attributed = SyntaxHighlight.attributedText(display.text, syntax: display.syntax)
-        return (display, attributed)
+        return display
     }
 
     /// Caches a finished render and evicts the oldest past the limit. The

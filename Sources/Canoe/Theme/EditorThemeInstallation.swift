@@ -6,6 +6,7 @@ import SwiftUI
 /// launch-time assignment of every token the editor base library reads.
 /// Colors are dynamic (light/dark adaptive), so a single install at launch
 /// keeps both appearances correct; nothing re-reads these after startup.
+@MainActor
 enum EditorThemeInstallation {
     static func install() {
         // Semantic colors
