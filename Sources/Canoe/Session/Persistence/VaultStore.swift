@@ -29,6 +29,11 @@ enum VaultLocationError: Error, LocalizedError {
 @MainActor
 @Observable
 final class VaultStore {
+    /// The app's own folder inside Application Support (and iCloud Drive):
+    /// `Canoe`. Single source of truth for every store's on-disk location -
+    /// the vault, `canoe.sqlite`, and `settings.json` all live inside it.
+    nonisolated static let appFolderName = "Canoe"
+
     // MARK: - Loaded data
 
     var workspaces: [Workspace] = []
@@ -211,7 +216,7 @@ final class VaultStore {
     /// this is the user-level Application Support folder.
     private func localRoot() -> URL? {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first?
-            .appendingPathComponent("Canoe", isDirectory: true)
+            .appendingPathComponent(Self.appFolderName, isDirectory: true)
     }
 
     /// `~/Library/Mobile Documents/com~apple~CloudDocs/Canoe/`, synced by
@@ -226,7 +231,7 @@ final class VaultStore {
         guard FileManager.default.fileExists(atPath: cloudDocs.path, isDirectory: &isDirectory),
             isDirectory.boolValue
         else { return nil }
-        return cloudDocs.appendingPathComponent("Canoe", isDirectory: true)
+        return cloudDocs.appendingPathComponent(Self.appFolderName, isDirectory: true)
     }
 
     // MARK: - Loading

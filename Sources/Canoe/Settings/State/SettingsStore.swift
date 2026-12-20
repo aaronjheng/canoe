@@ -24,7 +24,7 @@ final class SettingsStore {
             fileURL = FileManager.default.temporaryDirectory.appendingPathComponent("settings.json")
             return
         }
-        let dir = appSupport.appendingPathComponent("Canoe", isDirectory: true)
+        let dir = appSupport.appendingPathComponent(VaultStore.appFolderName, isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         fileURL = dir.appendingPathComponent("settings.json")
         load()

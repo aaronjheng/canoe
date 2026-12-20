@@ -39,7 +39,7 @@ actor CookieStore {
             ?? URL(fileURLWithPath: NSHomeDirectory())
             .appendingPathComponent("Library/Application Support", isDirectory: true)
         let newDatabase = LocalDatabase(
-            fileURL: appSupport.appendingPathComponent("Canoe", isDirectory: true)
+            fileURL: appSupport.appendingPathComponent(VaultStore.appFolderName, isDirectory: true)
                 .appendingPathComponent("canoe.sqlite"))
         do {
             try await newDatabase.open()
