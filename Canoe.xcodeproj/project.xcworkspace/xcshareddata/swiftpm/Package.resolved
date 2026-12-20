@@ -7,7 +7,7 @@
       "location" : "https://github.com/aaronjheng/plume.git",
       "state" : {
         "branch" : "master",
-        "revision" : "5937391e4325143764db01eabaa693844efe8cae"
+        "revision" : "2ad7cb3019c6a7c4e51ce6aabfcb311555ac80f5"
       }
     },
     {
@@ -53,6 +53,14 @@
       "state" : {
         "revision" : "a06c2e4415e9bc0346c6b86d401879ffb44058f7",
         "version" : "0.25.1"
+      }
+    },
+    {
+      "identity" : "tree-sitter-css",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/iliaskarim/tree-sitter-css",
+      "state" : {
+        "revision" : "aa3547c32b9be335c825f8d149b3e70767a3cfca"
       }
     },
     {
